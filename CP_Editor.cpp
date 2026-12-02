@@ -649,6 +649,9 @@ void CPEditor::paint (juce::Graphics& g)
 
 void CPEditor::resized()
 {
+    if (pitchPanel == nullptr || eqPanel == nullptr || fxPanel == nullptr || timingPanel == nullptr)
+        return;
+
     for (int i = 0; i < 4; ++i)
         tabs[i].setBounds (300 + i * 120 - (i == 2 ? 0 : 0), 16, i == 2 ? 130 : 110, 30);
     tabs[3].setBounds (300 + 3 * 120 + 10, 16, 110, 30);
